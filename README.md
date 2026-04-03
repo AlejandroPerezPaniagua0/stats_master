@@ -29,7 +29,7 @@
 
 ### Installation
 **Option 1: Recommended for Store Owners**
-1. Go to the [Releases](https://github.com/statsmaster/stats-master/releases) page.
+1. Go to the [Releases](https://github.com/AlejandroPerezPaniagua0/stats_master/releases) page.
 2. Download the latest `stats_master.zip` file.
 3. Upload it directly through your PrestaShop Back Office (Modules -> Upload a module).
 
@@ -68,7 +68,7 @@ If this module helps your business, please consider a donation to keep the proje
 
 ### Instalación
 **Opción 1: Recomendado para Propietarios de Tiendas**
-1. Ve a la página de [Releases](https://github.com/statsmaster/stats-master/releases).
+1. Ve a la página de [Releases](https://github.com/AlejandroPerezPaniagua0/stats_master/releases).
 2. Descarga el archivo `stats_master.zip` más reciente.
 3. Súbelo directamente desde el Back Office de PrestaShop (Módulos -> Subir un módulo).
 
