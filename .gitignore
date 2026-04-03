@@ -1,0 +1,24 @@
+# Dependencies
+/vendor/
+composer.lock
+
+# AI Context
+.antigravity/
+
+# OS/System files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDEs
+.idea/
+.vscode/
+
+# PrestaShop Temp/Builds
+*.zip
+*.tar.gz
+/build/

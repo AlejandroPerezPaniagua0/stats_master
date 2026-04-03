@@ -1,0 +1,91 @@
+# Stats Master — Admin & API Routes
+
+# ─── Admin Dashboard ──────────────────────────────────────────────
+stats_master_dashboard:
+  path: /stats-master
+  methods: [GET]
+  defaults:
+    _controller: 'StatsMaster\Controller\Admin\DashboardController::indexAction'
+    _legacy_controller: 'StatsMasterDashboard'
+
+# ─── API: Dashboard Summary ──────────────────────────────────────
+stats_master_api_dashboard:
+  path: /stats-master/api/dashboard
+  methods: [GET]
+  defaults:
+    _controller: 'StatsMaster\Controller\Api\ApiController::dashboardAction'
+    _legacy_controller: 'StatsMasterDashboard'
+
+# ─── API: Heatmap ────────────────────────────────────────────────
+stats_master_api_heatmap:
+  path: /stats-master/api/heatmap
+  methods: [GET]
+  defaults:
+    _controller: 'StatsMaster\Controller\Api\ApiController::heatmapAction'
+    _legacy_controller: 'StatsMasterDashboard'
+
+# ─── API: Product Buyers ─────────────────────────────────────────
+stats_master_api_product_buyers:
+  path: /stats-master/api/product-buyers/{productId}
+  methods: [GET]
+  defaults:
+    _controller: 'StatsMaster\Controller\Api\ApiController::productBuyersAction'
+    _legacy_controller: 'StatsMasterDashboard'
+  requirements:
+    productId: '\d+'
+
+# ─── API: Revenue ────────────────────────────────────────────────
+stats_master_api_revenue:
+  path: /stats-master/api/revenue
+  methods: [GET]
+  defaults:
+    _controller: 'StatsMaster\Controller\Api\ApiController::revenueAction'
+    _legacy_controller: 'StatsMasterDashboard'
+
+# ─── API: Customer List ──────────────────────────────────────────
+stats_master_api_customers:
+  path: /stats-master/api/customers
+  methods: [GET]
+  defaults:
+    _controller: 'StatsMaster\Controller\Api\ApiController::customersAction'
+    _legacy_controller: 'StatsMasterDashboard'
+
+# ─── API: CSV Export ─────────────────────────────────────────────
+stats_master_api_customers_export:
+  path: /stats-master/api/customers/export
+  methods: [GET]
+  defaults:
+    _controller: 'StatsMaster\Controller\Api\ApiController::exportCsvAction'
+    _legacy_controller: 'StatsMasterDashboard'
+
+# ─── API: Products Autocomplete ──────────────────────────────────
+stats_master_api_products:
+  path: /stats-master/api/products
+  methods: [GET]
+  defaults:
+    _controller: 'StatsMaster\Controller\Api\ApiController::productsAction'
+    _legacy_controller: 'StatsMasterDashboard'
+
+# ─── API: Get Config ─────────────────────────────────────────────
+stats_master_api_config_get:
+  path: /stats-master/api/config
+  methods: [GET]
+  defaults:
+    _controller: 'StatsMaster\Controller\Api\ApiController::getConfigAction'
+    _legacy_controller: 'StatsMasterDashboard'
+
+# ─── API: Save Config ────────────────────────────────────────────
+stats_master_api_config_save:
+  path: /stats-master/api/config
+  methods: [POST]
+  defaults:
+    _controller: 'StatsMaster\Controller\Api\ApiController::saveConfigAction'
+    _legacy_controller: 'StatsMasterDashboard'
+
+# ─── API: Regenerate Token ───────────────────────────────────────
+stats_master_api_regenerate_token:
+  path: /stats-master/api/config/regenerate-token
+  methods: [POST]
+  defaults:
+    _controller: 'StatsMaster\Controller\Api\ApiController::regenerateTokenAction'
+    _legacy_controller: 'StatsMasterDashboard'

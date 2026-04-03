@@ -1,0 +1,31 @@
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+
+{% block content %}
+    {# ── External CDN libs ─────────────────────────────────────────── #}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+
+    {# ── Scoped styles ─────────────────────────────────────────────── #}
+    <style>
+        {{ css|raw }}
+    </style>
+
+    {# ── App mount point ───────────────────────────────────────────── #}
+    <div id="stats-master-app"
+         data-config="{{ config|e('html_attr') }}"
+         data-api-base="{{ apiBase|e('html_attr') }}"
+         data-api-token="{{ apiToken|e('html_attr') }}"
+         data-admin-customer-url="{{ adminCustomerUrl|e('html_attr') }}">
+        <div class="sm-loading">
+            <div class="sm-spinner"></div>
+            <p>Loading Stats Master…</p>
+        </div>
+    </div>
+
+    {# ── Vue + Chart.js app ────────────────────────────────────────── #}
+    <script>
+        {{ js|raw }}
+    </script>
+{% endblock %}

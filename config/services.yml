@@ -1,0 +1,104 @@
+services:
+  _defaults:
+    public: true
+    autowire: false
+
+  # ─── Infrastructure: Cache ─────────────────────────────────────
+  stats_master.cache_manager:
+    class: StatsMaster\Infrastructure\Cache\CacheManager
+    arguments:
+      - '%kernel.cache_dir%/stats_master'
+
+  # ─── Infrastructure: Repositories ──────────────────────────────
+  stats_master.repository.config:
+    class: StatsMaster\Infrastructure\Repository\MySQLConfigRepository
+
+  stats_master.repository.customer_kpi:
+    class: StatsMaster\Infrastructure\Repository\MySQLCustomerKPIRepository
+
+  stats_master.repository.heatmap:
+    class: StatsMaster\Infrastructure\Repository\MySQLHeatmapRepository
+
+  stats_master.repository.product_buyer:
+    class: StatsMaster\Infrastructure\Repository\MySQLProductBuyerRepository
+
+  stats_master.repository.revenue:
+    class: StatsMaster\Infrastructure\Repository\MySQLRevenueRepository
+
+  # ─── Application: Use Cases ────────────────────────────────────
+  stats_master.usecase.get_module_config:
+    class: StatsMaster\Application\UseCase\GetModuleConfig
+    arguments:
+      - '@stats_master.repository.config'
+
+  stats_master.usecase.save_module_config:
+    class: StatsMaster\Application\UseCase\SaveModuleConfig
+    arguments:
+      - '@stats_master.repository.config'
+
+  stats_master.usecase.get_dashboard_summary:
+    class: StatsMaster\Application\UseCase\GetDashboardSummary
+    arguments:
+      - '@stats_master.repository.customer_kpi'
+      - '@stats_master.repository.revenue'
+      - '@stats_master.repository.config'
+      - '@stats_master.cache_manager'
+
+  stats_master.usecase.get_customer_retention_map:
+    class: StatsMaster\Application\UseCase\GetCustomerRetentionMap
+    arguments:
+      - '@stats_master.repository.heatmap'
+      - '@stats_master.repository.config'
+      - '@stats_master.cache_manager'
+
+  stats_master.usecase.find_buyers_by_product:
+    class: StatsMaster\Application\UseCase\FindBuyersByProduct
+    arguments:
+      - '@stats_master.repository.product_buyer'
+
+  stats_master.usecase.calculate_period_revenue:
+    class: StatsMaster\Application\UseCase\CalculatePeriodRevenue
+    arguments:
+      - '@stats_master.repository.revenue'
+      - '@stats_master.cache_manager'
+
+  stats_master.usecase.get_customer_list:
+    class: StatsMaster\Application\UseCase\GetCustomerList
+    arguments:
+      - '@stats_master.repository.customer_kpi'
+      - '@stats_master.repository.config'
+
+  stats_master.usecase.export_customers_csv:
+    class: StatsMaster\Application\UseCase\ExportCustomersCsv
+    arguments:
+      - '@stats_master.repository.customer_kpi'
+      - '@stats_master.repository.config'
+
+  # ─── Presentation: Controllers ─────────────────────────────────
+  StatsMaster\Controller\Admin\DashboardController:
+    class: StatsMaster\Controller\Admin\DashboardController
+    arguments:
+      - '@stats_master.usecase.get_module_config'
+    tags:
+      - { name: 'controller.service_arguments' }
+      - { name: 'container.service_subscriber' }
+    calls:
+      - [setContainer, ['@Psr\Container\ContainerInterface']]
+
+  StatsMaster\Controller\Api\ApiController:
+    class: StatsMaster\Controller\Api\ApiController
+    arguments:
+      - '@stats_master.usecase.get_dashboard_summary'
+      - '@stats_master.usecase.get_customer_retention_map'
+      - '@stats_master.usecase.find_buyers_by_product'
+      - '@stats_master.usecase.calculate_period_revenue'
+      - '@stats_master.usecase.get_customer_list'
+      - '@stats_master.usecase.export_customers_csv'
+      - '@stats_master.usecase.get_module_config'
+      - '@stats_master.usecase.save_module_config'
+      - '@stats_master.repository.product_buyer'
+    tags:
+      - { name: 'controller.service_arguments' }
+      - { name: 'container.service_subscriber' }
+    calls:
+      - [setContainer, ['@Psr\Container\ContainerInterface']]

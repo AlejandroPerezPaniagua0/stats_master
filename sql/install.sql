@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS `PREFIX_stats_master_config` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `config_key` VARCHAR(64) NOT NULL,
+    `config_value` TEXT,
+    `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    UNIQUE KEY `uk_config_key` (`config_key`)
+) ENGINE=ENGINE_TYPE DEFAULT CHARSET=utf8mb4;
